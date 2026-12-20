@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Sparkles, X, RotateCcw } from "lucide-react";
 import confetti from "canvas-confetti";
 import { playSuccessSound, playFailSound } from "@/utils/sounds";
+import { matchesAnswer } from "@/lib/answerCheck";
 
 interface Word {
   id: string;
@@ -195,8 +196,7 @@ export const QuizGame = () => {
     if (!currentWord || !userAnswer.trim()) return;
 
     setIsLoading(true);
-    const correct =
-      userAnswer.trim().toLowerCase() === currentWord.english.toLowerCase();
+    const correct = matchesAnswer(userAnswer, currentWord.english);
     setIsCorrect(correct);
     setShowResult(true);
 

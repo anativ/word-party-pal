@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Sparkles, X, RotateCcw } from "lucide-react";
 import confetti from "canvas-confetti";
 import { playSuccessSound, playFailSound } from "@/utils/sounds";
+import { matchesAnswer } from "@/lib/answerCheck";
 
 interface Verb {
   id: string;
@@ -179,17 +180,13 @@ export const VerbQuizGame = () => {
     }
   };
 
-  const normalizeAnswer = (answer: string) => {
-    return answer.trim().toLowerCase().replace(/[\u0591-\u05C7]/g, "");
-  };
-
   const handleSubmit = async () => {
     if (!currentVerb || (!pastAnswer.trim() && !presentAnswer.trim())) return;
 
     setIsLoading(true);
     
-    const pastCorrect = normalizeAnswer(pastAnswer) === normalizeAnswer(currentVerb.past);
-    const presentCorrect = normalizeAnswer(presentAnswer) === normalizeAnswer(currentVerb.present);
+    const pastCorrect = matchesAnswer(pastAnswer, currentVerb.past, true);
+    const presentCorrect = matchesAnswer(presentAnswer, currentVerb.present, true);
     const bothCorrect = pastCorrect && presentCorrect;
     
     setIsPastCorrect(pastCorrect);
